@@ -1,0 +1,40 @@
+.slide-panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 1000;
+  animation: fade-in 200ms ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.slide-panel {
+  background: var(--color-surface);
+  width: 560px;
+  max-width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+  position: relative;
+  animation: panel-slide-in 250ms ease;
+  border-left: 1px solid var(--color-border);
+  transition: width var(--transition-normal);
+}
+
+@keyframes panel-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@media (max-width: 768px) {
+  .slide-panel {
+    width: 100%;
+    border-left: none;
+  }
+}

@@ -1,0 +1,250 @@
+/* ===== Card Detail Panel ===== */
+.card-detail--expanded {
+  width: 75vw;
+}
+
+@media (max-width: 768px) {
+  .card-detail--expanded {
+    width: 100%;
+  }
+}
+
+.card-detail__top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card-detail__top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-detail__expand-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+}
+
+.card-detail__expand-btn:hover {
+  background: var(--color-border);
+}
+
+.card-detail__expand-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.card-detail__esc-hint {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+  padding: 3px 7px;
+  border-radius: 4px;
+  line-height: 1;
+  border: 1px solid var(--color-border);
+}
+
+.card-detail__close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+  line-height: 1;
+}
+
+.card-detail__close:hover {
+  background: var(--color-border);
+}
+
+.card-detail__close:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.card-detail__image-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.card-detail__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-detail__image-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+  aspect-ratio: 16 / 9;
+}
+
+.card-detail__body {
+  padding: 28px;
+  position: relative;
+  z-index: 1;
+  background: var(--color-surface);
+}
+
+.card-detail__category-bar {
+  display: inline-flex;
+  padding: 3px 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: white;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.card-detail__title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.card-detail__badge {
+  display: inline-flex;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 999px;
+  background: var(--color-badge-bg);
+  color: var(--color-badge-text);
+  margin-bottom: 16px;
+}
+
+.card-detail__description {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+.card-detail__meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 20px;
+  margin: 0;
+}
+
+.card-detail__meta dt {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.card-detail__meta dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.card-detail__meta code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--color-bg);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.card-detail__meta a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.card-detail__meta a:hover {
+  text-decoration: underline;
+}
+
+.card-detail__visual {
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.card-detail__visual .mapboxgl-popup {
+  z-index: 100;
+}
+
+.card-detail__map-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: white;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  z-index: 2;
+}
+
+.card-detail__map-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.card-detail__map-btn:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .card-detail__expand-btn {
+    display: none;
+  }
+
+  .card-detail__body {
+    padding: 20px;
+  }
+
+  .card-detail__title {
+    font-size: 1.15rem;
+  }
+}

@@ -1,0 +1,1 @@
+export { fetchCards } from "./cards";
