@@ -67,6 +67,10 @@ export function findCategoricalProperty(features: GeoFeature[]): string | null {
   // Fall back to any string field with good coverage and reasonable cardinality
   for (const key of keys) {
     if (SKIP_FIELDS.has(key)) continue;
+    // Skip long Census-style hierarchical field names — never meaningful categories
+    if (key.length > 60) continue;
+    // Skip margin-of-error and percent fields
+    if (key.toLowerCase().startsWith("margin") || key.toLowerCase().includes("percent")) continue;
     const unique = new Set<string>();
     let stringCount = 0;
     for (const f of features) {
@@ -77,7 +81,11 @@ export function findCategoricalProperty(features: GeoFeature[]): string | null {
       }
     }
     if (stringCount < minCoverage) continue;
-    if (unique.size >= MIN_CATEGORY_VALUES && unique.size <= MAX_CATEGORY_VALUES) return key;
+    if (unique.size >= MIN_CATEGORY_VALUES && unique.size <= MAX_CATEGORY_VALUES) {
+      // Skip fields where all values parse as numbers — treat them as numeric
+      const allNumeric = [...unique].every((v) => !isNaN(Number(v)));
+      if (!allNumeric) return key;
+    }
   }
 
   return null;
@@ -89,12 +97,20 @@ export function findNumericProperty(features: GeoFeature[]): string | null {
   const minCoverage = features.length * MIN_FIELD_COVERAGE;
 
   // Score each numeric field by coverage across all features
+  // Also count string-encoded numbers (e.g. "0.0", "12.7") as numeric
   const candidates: { key: string; count: number }[] = [];
   for (const key of keys) {
     if (SKIP_FIELDS.has(key)) continue;
+    // Skip margin-of-error fields — not meaningful for visualization
+    if (key.toLowerCase().startsWith("margin")) continue;
     let numCount = 0;
     for (const f of features) {
-      if (typeof getProps(f)[key] === "number") numCount++;
+      const val = getProps(f)[key];
+      if (typeof val === "number") {
+        numCount++;
+      } else if (typeof val === "string" && val.length > 0 && !isNaN(Number(val))) {
+        numCount++;
+      }
     }
     if (numCount >= minCoverage) candidates.push({ key, count: numCount });
   }
@@ -107,8 +123,9 @@ export function findNumericProperty(features: GeoFeature[]): string | null {
   const percentField = candidates.find((c) => c.key.toLowerCase().includes("percent"));
   if (percentField) return percentField.key;
 
-  // Pick the field with highest coverage
-  candidates.sort((a, b) => b.count - a.count);
+  // For Census-style data, prefer the shortest key (top-level total, not a sub-category)
+  // Fall back to highest coverage
+  candidates.sort((a, b) => a.key.length - b.key.length || b.count - a.count);
   return candidates[0]?.key ?? null;
 }
 
@@ -125,8 +142,9 @@ export function computeMinMax(features: GeoFeature[], property: string): [number
   let min = Infinity;
   let max = -Infinity;
   for (const f of features) {
-    const val = getProps(f)[property];
-    if (typeof val === "number") {
+    const raw = getProps(f)[property];
+    const val = typeof raw === "number" ? raw : typeof raw === "string" ? Number(raw) : NaN;
+    if (!isNaN(val)) {
       if (val < min) min = val;
       if (val > max) max = val;
     }
